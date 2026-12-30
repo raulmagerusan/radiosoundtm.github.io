@@ -1084,8 +1084,12 @@ text-decoration: none;
   }
   @media (max-width: 1023px) {
     #nativeAppsCard:not(.open) .expand-content {
-      grid-template-rows: 0fr;
-      margin-top: 0;
+      display: none !important;
+    }
+    #nativeAppsCard.open .expand-content {
+      display: grid !important;
+      grid-template-rows: 1fr;
+      margin-top: 8px;
     }
   }
   .native-compact-row {
@@ -1682,6 +1686,8 @@ if ("serviceWorker" in navigator) {
 document.addEventListener("DOMContentLoaded", function () {
 window.scrollTo(0, 0);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+document.querySelectorAll(".expand-card").forEach((c) => c.classList.remove("open"));
 
 const savedLang = localStorage.getItem("userLang");
 const browserLang = (navigator.language || navigator.userLanguage || "").toLowerCase();
