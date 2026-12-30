@@ -1082,6 +1082,12 @@ text-decoration: none;
   #nativeAppsCard.open .expand-content {
     margin-top: 8px;
   }
+  @media (max-width: 1023px) {
+    #nativeAppsCard:not(.open) .expand-content {
+      grid-template-rows: 0fr;
+      margin-top: 0;
+    }
+  }
   .native-compact-row {
     display: flex;
     align-items: center;
@@ -1688,7 +1694,8 @@ setLanguage(currentLang);
 const iosToggle = document.getElementById("iosShortcutToggle");
 const iosSteps = document.getElementById("txtIosSteps");
 if (iosToggle && iosSteps) {
-  iosToggle.addEventListener("click", () => {
+  iosToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
     const open = iosSteps.classList.toggle("open");
     iosToggle.setAttribute("aria-expanded", String(open));
   });
@@ -1696,7 +1703,8 @@ if (iosToggle && iosSteps) {
 
 const btnInstallPwa = document.getElementById("btnInstallPwa");
 if (btnInstallPwa) {
-  btnInstallPwa.addEventListener("click", async () => {
+  btnInstallPwa.addEventListener("click", async (e) => {
+    e.stopPropagation();
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
@@ -1710,7 +1718,8 @@ const apkNote = document.getElementById("apkStatusNote");
 
 const btnDownloadShortcut = document.getElementById("btnDownloadShortcut");
 if (btnDownloadShortcut) {
-  btnDownloadShortcut.addEventListener("click", () => {
+  btnDownloadShortcut.addEventListener("click", (e) => {
+    e.stopPropagation();
     const content = `[InternetShortcut]\r\nURL=${SITE_URL}/\r\n`;
     const blob = new Blob([content], { type: "application/internet-shortcut" });
     const url = URL.createObjectURL(blob);
@@ -1731,6 +1740,7 @@ if (btnDownloadShortcut) {
 
 if (apkLink) {
   apkLink.addEventListener("click", async (e) => {
+    e.stopPropagation();
     if (location.protocol === "file:") return;
     try {
       const res = await fetch(apkLink.getAttribute("href"), { method: "HEAD", cache: "no-store" });
