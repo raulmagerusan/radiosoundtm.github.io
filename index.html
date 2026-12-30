@@ -1075,60 +1075,76 @@ text-decoration: none;
 </style>
 
 <style id="native-install-cards-style">
-  #nativeAppsCard, #nativeAppsCard .expand-header, #nativeAppsCard .expand-content,
-  #partnerAppsCard, #partnerAppsCard .expand-header, #partnerAppsCard .expand-content,
-  #iosShortcutCard, #iosShortcutCard .expand-header, #iosShortcutCard .expand-content {
-    border: 0 !important;
-  }
-  .native-install-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .native-apk-box {
-    background: linear-gradient(160deg, rgba(61, 220, 132, 0.14), rgba(22, 24, 29, 0.96) 60%);
-    border: 1px solid rgba(86, 203, 76, 0.28);
-    border-radius: 12px;
+  #nativeAppsCard {
     padding: 10px 12px;
+  }
+  #nativeAppsCard.open .expand-content {
+    margin-top: 8px;
+  }
+  .native-compact-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    background: linear-gradient(155deg, rgba(61, 220, 132, 0.12), rgba(13, 14, 17, 0.85) 75%);
+    border: 1px solid rgba(86, 203, 76, 0.25);
+    border-radius: 10px;
+    padding: 8px 10px;
   }
-  .native-apk-meta {
+  .native-compact-meta {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
     flex: 1;
   }
-  .native-apk-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+  .native-compact-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
     background: rgba(61, 220, 132, 0.16);
     color: #3ddc84;
     display: grid;
     place-items: center;
     flex-shrink: 0;
   }
-  .native-apk-badge svg { width: 20px; height: 20px; fill: currentColor; }
-  .native-apk-title { font-size: 0.82rem; font-weight: 800; color: #fff; line-height: 1.2; text-align: left; }
-  .native-apk-sub { font-size: 0.7rem; color: var(--text-muted); line-height: 1.25; text-align: left; }
-  .native-apk-actions {
+  .native-compact-badge svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  .native-compact-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .native-compact-sub {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    line-height: 1.2;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .native-compact-actions {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
+    align-items: center;
+    gap: 6px;
     flex-shrink: 0;
   }
   .native-apk-btn {
     text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
     background: linear-gradient(135deg, #8ef084, var(--accent-green));
     color: #091308;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 900;
     white-space: nowrap;
     border: none;
@@ -1138,30 +1154,47 @@ text-decoration: none;
     background: rgba(255, 255, 255, 0.08);
     color: #e2e8f0;
     border: 1px solid var(--border-color);
-    font-size: 0.68rem;
-    padding: 6px 10px;
+    font-size: 0.66rem;
+    padding: 5px 8px;
   }
   .apk-status-note {
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     color: var(--accent-loading);
     text-align: left;
-    min-height: 16px;
+    margin-top: 6px;
   }
-  .ios-shortcut-card {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), var(--card-bg) 55%);
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-  .ios-shortcut-steps {
-    padding-left: 18px;
-    display: grid;
-    gap: 6px;
-    font-size: 0.78rem;
+  .ios-inline-toggle {
+    margin-top: 6px;
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(160, 166, 178, 0.16);
+    border-radius: 8px;
     color: var(--text-muted);
-    line-height: 1.45;
+    padding: 5px 9px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .ios-inline-steps {
+    display: none;
+    margin-top: 6px;
+    padding: 7px 10px 7px 24px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.4;
     text-align: left;
   }
-  .ios-shortcut-steps strong { color: #fff; }
+  .ios-inline-steps.open {
+    display: block;
+  }
+  .ios-inline-steps strong {
+    color: #fff;
+  }
 </style>
 </head>
 
@@ -1301,8 +1334,8 @@ aria-label="Play/Pause Logo"
 <audio id="radioAudio" crossorigin="anonymous" playsinline webkit-playsinline preload="none" type="audio/mpeg" x-webkit-airplay="allow"></audio>
 </div>
 
-<!-- Card 1: Aplicație nativă & instalare -->
-<div class="about-card expand-card open" id="nativeAppsCard">
+<!-- Card 1: Compact APK / PWA / iOS -->
+<div class="about-card expand-card" id="nativeAppsCard">
 <div class="expand-header" id="nativeAppsHeaderToggle">
 <div class="expand-header-left">
 <svg class="card-icon" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
@@ -1313,48 +1346,34 @@ aria-label="Play/Pause Logo"
 </svg>
 </div>
 <div class="expand-content">
-<div class="expand-inner native-install-stack">
-<p id="txtNativeSubtitle" style="text-align: left;">
-Instalează Radio Sound TM direct pe telefon (APK Android, aplicație web PWA sau scurtătură iPhone).
-</p>
-
-<div class="native-apk-box">
-  <div class="native-apk-meta">
-    <div class="native-apk-badge" aria-hidden="true">
+<div class="expand-inner">
+<div class="native-compact-row">
+  <div class="native-compact-meta">
+    <div class="native-compact-badge" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M6.7 7.6 5.1 4.9a.5.5 0 0 1 .9-.5l1.6 2.7a7.5 7.5 0 0 1 8.8 0L18 4.4a.5.5 0 0 1 .9.5l-1.6 2.7A7.2 7.2 0 0 1 20 13H4a7.2 7.2 0 0 1 2.7-5.4ZM9.5 10.6a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8Zm5 0a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8ZM4 14.2h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-4.8Z"/></svg>
     </div>
-    <div>
-      <div class="native-apk-title">Radio Sound TM · Android APK</div>
-      <div class="native-apk-sub" id="txtApkSub">Aplicație nativă · Fundal &amp; Android Auto</div>
+    <div style="min-width: 0;">
+      <div class="native-compact-title">Android APK</div>
+      <div class="native-compact-sub" id="txtApkSub">Fundal &amp; Android Auto</div>
     </div>
   </div>
-  <div class="native-apk-actions">
+  <div class="native-compact-actions">
+    <button type="button" class="native-apk-btn secondary" id="btnInstallPwa" style="display:none;">PWA</button>
     <a class="native-apk-btn" id="btnDownloadApk" href="./downloads/radio-sound-tm.apk" download="radio-sound-tm.apk">Descarcă APK</a>
-    <button type="button" class="native-apk-btn secondary" id="btnInstallPwa" style="display:none;">Instalează PWA</button>
   </div>
 </div>
-<div class="apk-status-note" id="apkStatusNote" aria-live="polite"></div>
 
-<div class="about-card expand-card ios-shortcut-card" id="iosShortcutCard" style="box-shadow: none; background: rgba(255,255,255,0.03);">
-  <div class="expand-header" id="iosShortcutHeaderToggle">
-    <div class="expand-header-left">
-      <svg class="card-icon" viewBox="0 0 24 24"><path d="M16.4 12.8c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.5.8-3.2 2-1.4 2.4-.4 5.9 1 7.8.7.9 1.5 2 2.6 1.9 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-1.9.8-1.2 1.1-2.3 1.1-2.4-.1 0-2.3-.9-2.3-4.5ZM14.3 6.4c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2Z"/></svg>
-      <h2 id="txtIosTitle">iPhone · Chrome (Scurtătură)</h2>
-    </div>
-    <svg class="expand-arrow" viewBox="0 0 24 24">
-      <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
-    </svg>
-  </div>
-  <div class="expand-content">
-    <div class="expand-inner">
-      <ol class="ios-shortcut-steps" id="txtIosSteps">
-        <li>În <strong>Chrome</strong> pe iPhone, apasă iconița <strong>Partajare</strong>.</li>
-        <li>Alege <strong>Adaugă pe ecranul principal</strong> (<em>Add to Home Screen</em>).</li>
-        <li>Apasă <strong>Adaugă</strong> pentru scurtătura <strong>Radio Sound TM</strong>.</li>
-      </ol>
-    </div>
-  </div>
-</div>
+<button type="button" class="ios-inline-toggle" id="iosShortcutToggle" aria-expanded="false">
+  <span id="txtIosTitle">iPhone · Scurtătură Chrome</span>
+  <span>▾</span>
+</button>
+<ol class="ios-inline-steps" id="txtIosSteps">
+  <li>În <strong>Chrome</strong> pe iPhone, apasă <strong>Partajare</strong>.</li>
+  <li>Alege <strong>Adaugă pe ecranul principal</strong>.</li>
+  <li>Apasă <strong>Adaugă</strong> pentru <strong>Radio Sound TM</strong>.</li>
+</ol>
+
+<div class="apk-status-note" id="apkStatusNote" aria-live="polite" style="display:none;"></div>
 </div>
 </div>
 </div>
@@ -1526,12 +1545,11 @@ connectingText: "Se conectează...",
 btnTurntable: "Pick-up",
 btnReel: "Magnetofon",
 nativeTitle: "Aplicație nativă & instalare",
-nativeSub: "Instalează Radio Sound TM direct pe telefon (APK Android, aplicație web PWA sau scurtătură iPhone).",
-apkSub: "Aplicație nativă · Fundal & Android Auto",
+apkSub: "Fundal & Android Auto",
 downloadApk: "Descarcă APK",
-installPwa: "Instalează PWA",
-iosTitle: "iPhone · Chrome (Scurtătură)",
-iosSteps: `<li>În <strong>Chrome</strong> pe iPhone, apasă iconița <strong>Partajare</strong>.</li><li>Alege <strong>Adaugă pe ecranul principal</strong> (<em>Add to Home Screen</em>).</li><li>Apasă <strong>Adaugă</strong> pentru scurtătura <strong>Radio Sound TM</strong>.</li>`,
+installPwa: "PWA",
+iosTitle: "iPhone · Scurtătură Chrome",
+iosSteps: `<li>În <strong>Chrome</strong> pe iPhone, apasă <strong>Partajare</strong>.</li><li>Alege <strong>Adaugă pe ecranul principal</strong>.</li><li>Apasă <strong>Adaugă</strong> pentru <strong>Radio Sound TM</strong>.</li>`,
 partnerTitle: "Aplicații mobile și auto partenere",
 partnerSub: "Ascultă Radio Sound TM de pe telefon și în mașină prin aplicațiile partenere!",
 aboutHeader: "Analog Electronic Music!",
@@ -1540,7 +1558,7 @@ scheduleHeader: "Program",
 historyHeader: "Istoric Melodii",
 footerRights: "&copy; 2026 Radio Sound TM. Toate drepturile rezervate.",
 cookieLink: "Politica de Cookie-uri",
-apkMissing: "Fișierul APK nu este încă urcat pe server (downloads/radio-sound-tm.apk).",
+apkMissing: "APK lipsă pe server (downloads/radio-sound-tm.apk).",
 },
 en: {
 htmlLang: "en",
@@ -1552,12 +1570,11 @@ connectingText: "Connecting...",
 btnTurntable: "Turntable",
 btnReel: "Reel-to-Reel",
 nativeTitle: "Native App & Install",
-nativeSub: "Install Radio Sound TM directly on your phone (Android APK, PWA web app or iPhone shortcut).",
-apkSub: "Native app · Background & Android Auto",
+apkSub: "Background & Android Auto",
 downloadApk: "Download APK",
-installPwa: "Install PWA",
-iosTitle: "iPhone · Chrome (Shortcut)",
-iosSteps: `<li>In <strong>Chrome</strong> on iPhone, tap the <strong>Share</strong> icon.</li><li>Select <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> for the <strong>Radio Sound TM</strong> shortcut.</li>`,
+installPwa: "PWA",
+iosTitle: "iPhone · Chrome Shortcut",
+iosSteps: `<li>In <strong>Chrome</strong> on iPhone, tap <strong>Share</strong>.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> for <strong>Radio Sound TM</strong>.</li>`,
 partnerTitle: "Partner Mobile & Car Apps",
 partnerSub: "Listen to Radio Sound TM on your phone and in your car via our partner apps!",
 aboutHeader: "Analog Electronic Music!",
@@ -1566,7 +1583,7 @@ scheduleHeader: "Schedule",
 historyHeader: "Song History",
 footerRights: "&copy; 2026 Radio Sound TM. All rights reserved.",
 cookieLink: "Cookie Policy",
-apkMissing: "APK file is not uploaded yet (downloads/radio-sound-tm.apk).",
+apkMissing: "APK missing on server (downloads/radio-sound-tm.apk).",
 },
 };
 
@@ -1612,11 +1629,11 @@ const setHtml = (id, val) => { const el = document.getElementById(id); if (el) e
 setText("btnTurntableDeck", t.btnTurntable);
 setText("btnReelDeck", t.btnReel);
 setText("txtNativeTitle", t.nativeTitle);
-setText("txtNativeSubtitle", t.nativeSub);
 setText("txtApkSub", t.apkSub);
 setText("btnDownloadApk", t.downloadApk);
 setText("btnInstallPwa", t.installPwa);
-setText("txtIosTitle", t.iosTitle);
+const iosTitleEl = document.getElementById("txtIosTitle");
+if (iosTitleEl) iosTitleEl.textContent = t.iosTitle;
 setHtml("txtIosSteps", t.iosSteps);
 setText("txtPartnerTitle", t.partnerTitle);
 setText("txtPartnerSubtitle", t.partnerSub);
@@ -1659,6 +1676,15 @@ currentLang = (savedLang === "ro" || savedLang === "en") ? savedLang : (browserL
 ["langEn", "langEnMobile"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", () => setLanguage("en")); });
 setLanguage(currentLang);
 
+const iosToggle = document.getElementById("iosShortcutToggle");
+const iosSteps = document.getElementById("txtIosSteps");
+if (iosToggle && iosSteps) {
+  iosToggle.addEventListener("click", () => {
+    const open = iosSteps.classList.toggle("open");
+    iosToggle.setAttribute("aria-expanded", String(open));
+  });
+}
+
 const btnInstallPwa = document.getElementById("btnInstallPwa");
 if (btnInstallPwa) {
   btnInstallPwa.addEventListener("click", async () => {
@@ -1679,10 +1705,15 @@ if (apkLink) {
       const res = await fetch(apkLink.getAttribute("href"), { method: "HEAD", cache: "no-store" });
       if (!res.ok) {
         e.preventDefault();
-        if (apkNote) apkNote.textContent = translations[currentLang].apkMissing;
+        if (apkNote) {
+          apkNote.style.display = "block";
+          apkNote.style.color = "var(--accent-loading)";
+          apkNote.textContent = translations[currentLang].apkMissing;
+        }
       } else if (apkNote) {
         const size = res.headers.get("content-length");
         const mb = size ? ` (${(Number(size) / 1048576).toFixed(1)} MB)` : "";
+        apkNote.style.display = "block";
         apkNote.style.color = "var(--accent-green)";
         apkNote.textContent = `radio-sound-tm.apk${mb}`;
       }
