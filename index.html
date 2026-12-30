@@ -8,6 +8,7 @@ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable
 />
 <title id="pageTitle">Radio Sound TM - Analog Electronic Music!</title>
 
+<link rel="canonical" href="https://radiosoundtm.com/" />
 <link rel="icon" href="logo.png" type="image/png" />
 <link rel="apple-touch-icon" href="logo-small.png" />
 <link rel="manifest" href="manifest.json" />
@@ -1334,7 +1335,7 @@ aria-label="Play/Pause Logo"
 <audio id="radioAudio" crossorigin="anonymous" playsinline webkit-playsinline preload="none" type="audio/mpeg" x-webkit-airplay="allow"></audio>
 </div>
 
-<!-- Card 1: Compact APK / PWA / iOS -->
+<!-- Card 1: APK (lângă index.html) / Shortcut URL / PWA / iOS -->
 <div class="about-card expand-card" id="nativeAppsCard">
 <div class="expand-header" id="nativeAppsHeaderToggle">
 <div class="expand-header-left">
@@ -1353,13 +1354,14 @@ aria-label="Play/Pause Logo"
       <svg viewBox="0 0 24 24"><path d="M6.7 7.6 5.1 4.9a.5.5 0 0 1 .9-.5l1.6 2.7a7.5 7.5 0 0 1 8.8 0L18 4.4a.5.5 0 0 1 .9.5l-1.6 2.7A7.2 7.2 0 0 1 20 13H4a7.2 7.2 0 0 1 2.7-5.4ZM9.5 10.6a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8Zm5 0a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8ZM4 14.2h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-4.8Z"/></svg>
     </div>
     <div style="min-width: 0;">
-      <div class="native-compact-title">Android APK</div>
-      <div class="native-compact-sub" id="txtApkSub">Fundal &amp; Android Auto</div>
+      <div class="native-compact-title">Android APK &amp; Shortcut</div>
+      <div class="native-compact-sub" id="txtApkSub">https://radiosoundtm.com</div>
     </div>
   </div>
   <div class="native-compact-actions">
+    <button type="button" class="native-apk-btn secondary" id="btnDownloadShortcut">Shortcut</button>
     <button type="button" class="native-apk-btn secondary" id="btnInstallPwa" style="display:none;">PWA</button>
-    <a class="native-apk-btn" id="btnDownloadApk" href="./downloads/radio-sound-tm.apk" download="radio-sound-tm.apk">Descarcă APK</a>
+    <a class="native-apk-btn" id="btnDownloadApk" href="./radio-sound-tm.apk" download="radio-sound-tm.apk">APK</a>
   </div>
 </div>
 
@@ -1368,8 +1370,8 @@ aria-label="Play/Pause Logo"
   <span>▾</span>
 </button>
 <ol class="ios-inline-steps" id="txtIosSteps">
-  <li>În <strong>Chrome</strong> pe iPhone, apasă <strong>Partajare</strong>.</li>
-  <li>Alege <strong>Adaugă pe ecranul principal</strong>.</li>
+  <li>Deschide <strong>https://radiosoundtm.com</strong> în <strong>Chrome</strong> pe iPhone.</li>
+  <li>Apasă <strong>Partajare</strong> → <strong>Adaugă pe ecranul principal</strong>.</li>
   <li>Apasă <strong>Adaugă</strong> pentru <strong>Radio Sound TM</strong>.</li>
 </ol>
 
@@ -1534,6 +1536,8 @@ Urmărește-ne pe Facebook
 </div>
 
 <script>
+const SITE_URL = "https://radiosoundtm.com";
+
 const translations = {
 ro: {
 htmlLang: "ro",
@@ -1545,11 +1549,12 @@ connectingText: "Se conectează...",
 btnTurntable: "Pick-up",
 btnReel: "Magnetofon",
 nativeTitle: "Aplicație nativă & instalare",
-apkSub: "Fundal & Android Auto",
-downloadApk: "Descarcă APK",
+apkSub: "https://radiosoundtm.com",
+downloadApk: "APK",
+downloadShortcut: "Shortcut",
 installPwa: "PWA",
 iosTitle: "iPhone · Scurtătură Chrome",
-iosSteps: `<li>În <strong>Chrome</strong> pe iPhone, apasă <strong>Partajare</strong>.</li><li>Alege <strong>Adaugă pe ecranul principal</strong>.</li><li>Apasă <strong>Adaugă</strong> pentru <strong>Radio Sound TM</strong>.</li>`,
+iosSteps: `<li>Deschide <strong>https://radiosoundtm.com</strong> în <strong>Chrome</strong> pe iPhone.</li><li>Apasă <strong>Partajare</strong> → <strong>Adaugă pe ecranul principal</strong>.</li><li>Apasă <strong>Adaugă</strong> pentru <strong>Radio Sound TM</strong>.</li>`,
 partnerTitle: "Aplicații mobile și auto partenere",
 partnerSub: "Ascultă Radio Sound TM de pe telefon și în mașină prin aplicațiile partenere!",
 aboutHeader: "Analog Electronic Music!",
@@ -1558,7 +1563,8 @@ scheduleHeader: "Program",
 historyHeader: "Istoric Melodii",
 footerRights: "&copy; 2026 Radio Sound TM. Toate drepturile rezervate.",
 cookieLink: "Politica de Cookie-uri",
-apkMissing: "APK lipsă pe server (downloads/radio-sound-tm.apk).",
+apkMissing: "APK lipsă pe server (radio-sound-tm.apk).",
+shortcutDownloaded: "Shortcut descărcat: Radio Sound TM.url (https://radiosoundtm.com)",
 },
 en: {
 htmlLang: "en",
@@ -1570,11 +1576,12 @@ connectingText: "Connecting...",
 btnTurntable: "Turntable",
 btnReel: "Reel-to-Reel",
 nativeTitle: "Native App & Install",
-apkSub: "Background & Android Auto",
-downloadApk: "Download APK",
+apkSub: "https://radiosoundtm.com",
+downloadApk: "APK",
+downloadShortcut: "Shortcut",
 installPwa: "PWA",
 iosTitle: "iPhone · Chrome Shortcut",
-iosSteps: `<li>In <strong>Chrome</strong> on iPhone, tap <strong>Share</strong>.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> for <strong>Radio Sound TM</strong>.</li>`,
+iosSteps: `<li>Open <strong>https://radiosoundtm.com</strong> in <strong>Chrome</strong> on iPhone.</li><li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> for <strong>Radio Sound TM</strong>.</li>`,
 partnerTitle: "Partner Mobile & Car Apps",
 partnerSub: "Listen to Radio Sound TM on your phone and in your car via our partner apps!",
 aboutHeader: "Analog Electronic Music!",
@@ -1583,7 +1590,8 @@ scheduleHeader: "Schedule",
 historyHeader: "Song History",
 footerRights: "&copy; 2026 Radio Sound TM. All rights reserved.",
 cookieLink: "Cookie Policy",
-apkMissing: "APK missing on server (downloads/radio-sound-tm.apk).",
+apkMissing: "APK missing on server (radio-sound-tm.apk).",
+shortcutDownloaded: "Shortcut downloaded: Radio Sound TM.url (https://radiosoundtm.com)",
 },
 };
 
@@ -1631,6 +1639,7 @@ setText("btnReelDeck", t.btnReel);
 setText("txtNativeTitle", t.nativeTitle);
 setText("txtApkSub", t.apkSub);
 setText("btnDownloadApk", t.downloadApk);
+setText("btnDownloadShortcut", t.downloadShortcut);
 setText("btnInstallPwa", t.installPwa);
 const iosTitleEl = document.getElementById("txtIosTitle");
 if (iosTitleEl) iosTitleEl.textContent = t.iosTitle;
@@ -1698,6 +1707,28 @@ if (btnInstallPwa) {
 
 const apkLink = document.getElementById("btnDownloadApk");
 const apkNote = document.getElementById("apkStatusNote");
+
+const btnDownloadShortcut = document.getElementById("btnDownloadShortcut");
+if (btnDownloadShortcut) {
+  btnDownloadShortcut.addEventListener("click", () => {
+    const content = `[InternetShortcut]\r\nURL=${SITE_URL}/\r\n`;
+    const blob = new Blob([content], { type: "application/internet-shortcut" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Radio Sound TM.url";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (apkNote) {
+      apkNote.style.display = "block";
+      apkNote.style.color = "var(--accent-green)";
+      apkNote.textContent = translations[currentLang].shortcutDownloaded;
+    }
+  });
+}
+
 if (apkLink) {
   apkLink.addEventListener("click", async (e) => {
     if (location.protocol === "file:") return;
