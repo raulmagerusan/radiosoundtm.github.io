@@ -1,0 +1,2346 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title id="pageTitle">Radio Sound TM - Analog Electronic Music!</title>
+
+  <link rel="icon" href="logo.png" type="image/png" />
+
+  <meta
+    id="metaDesc"
+    name="description"
+    content="Radio Sound TM este frecvența ta de negăsit în altă parte. Descoperă muzică electronică underground de calitate superioară: Drum and Bass, Jungle, Breakbeat și House, transmise 24/7 direct din Timișoara."
+  />
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0d0e11" />
+
+  <link rel="preconnect" href="https://radio.radiosoundtm.online" crossorigin />
+  <link rel="dns-prefetch" href="https://radio.radiosoundtm.online" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-color: #0d0e11;
+      --card-bg: #16181d;
+      --accent-green: #56cb4c;
+      --accent-green-glow: rgba(86, 203, 76, 0.15);
+      --accent-green-glow-intense: rgba(86, 203, 76, 0.35);
+      --accent-loading: #ffaa00;
+      --text-main: #ffffff;
+      --text-muted: #a0a6b2;
+      --border-color: #272a33;
+      --fb-blue: #1877f2;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: "Inter", sans-serif;
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: "Inter", sans-serif;
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(10px + env(safe-area-inset-top)) 12px
+        calc(96px + env(safe-area-inset-bottom)) 12px;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(86, 203, 76, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(13, 14, 17, 0.9) 0%, transparent 100%);
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: max-width 0.3s ease;
+    }
+
+    @media (min-width: 1024px) {
+      .app-wrapper {
+        max-width: 960px;
+      }
+    }
+
+    .lang-switcher {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: rgba(22, 24, 29, 0.85);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .lang-btn:active,
+    .deck-switch-btn:active {
+      transform: scale(0.95);
+    }
+
+    .lang-btn.active {
+      background: rgba(86, 203, 76, 0.15);
+      color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    header,
+    main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      margin: 4px 0 8px 0;
+      width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      header {
+        display: none;
+      }
+    }
+
+    .desktop-layout-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-layout-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .left-column-desktop {
+        grid-column: 1 / 2;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .right-column-desktop {
+        grid-column: 2 / 3;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    .logo-container {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-desktop-only {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .logo-desktop-only {
+        display: flex;
+      }
+    }
+
+    .logo-container img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 12px var(--accent-green-glow));
+    }
+
+    .logo-play {
+      position: absolute;
+      top: 43%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      background: linear-gradient(145deg, #5eff51, #4cb043);
+      color: #000000;
+      border: none;
+      width: 73px;
+      height: 73px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 16px var(--accent-green-glow-intense),
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+      will-change: box-shadow;
+    }
+
+    .logo-play svg {
+      width: 32px;
+      height: 32px;
+      fill: #000000;
+      display: block;
+    }
+
+    .logo-play.loading {
+      background: linear-gradient(145deg, #ffc033, #ff9900);
+      box-shadow:
+        0 6px 16px rgba(255, 170, 0, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo-play:active:not(.loading),
+    .logo-play.active-press:not(.loading) {
+      background: linear-gradient(145deg, #3fa137, #4cb043);
+      box-shadow:
+        0 2px 6px var(--accent-green-glow-intense),
+        0 2px 4px rgba(0, 0, 0, 0.6),
+        inset 0 4px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    main {
+      gap: 10px;
+      flex: 1;
+    }
+
+    .player-card,
+    .about-card {
+      width: 100%;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.5),
+        0 0 10px var(--accent-green-glow);
+      contain: layout style paint;
+    }
+
+    .player-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+    }
+
+    .status-vu-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .vu-meter-vintage {
+      position: relative;
+      width: 72px;
+      height: 42px;
+      background: linear-gradient(180deg, #332d25 0%, #1a1713 100%);
+      border: 1px solid #5a4f3d;
+      border-radius: 6px;
+      padding: 2px;
+      box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.15),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.9),
+        0 2px 6px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+    }
+
+    .vu-meter-vintage.powered {
+      box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.9),
+        0 0 10px rgba(230, 180, 80, 0.25);
+    }
+
+    .vu-dial {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 120%, #fff4d0 0%, #f3e3b3 50%, #d9c591 100%);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #7c6d54;
+    }
+
+    .vu-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vu-svg line {
+      will-change: transform;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(160, 166, 178, 0.1);
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid rgba(160, 166, 178, 0.25);
+      transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .status-badge.connected {
+      background: rgba(86, 203, 76, 0.1);
+      color: var(--accent-green);
+      border-color: rgba(86, 203, 76, 0.25);
+    }
+
+    .status-badge.buffering {
+      color: var(--accent-loading);
+      background: rgba(255, 170, 0, 0.1);
+      border-color: rgba(255, 170, 0, 0.25);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--text-muted);
+      border-radius: 50%;
+      box-shadow: 0 0 4px rgba(160, 166, 178, 0.5);
+    }
+
+    .status-badge.connected .status-dot {
+      background-color: var(--accent-green);
+      box-shadow: 0 0 6px var(--accent-green);
+      animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px var(--accent-green), 0 0 12px var(--accent-green);
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.35;
+        box-shadow: 0 0 2px var(--accent-green);
+        transform: scale(0.85);
+      }
+    }
+
+    .deck-switcher-bar {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .deck-switch-btn {
+      background: rgba(22, 24, 29, 0.9);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .deck-switch-btn.active {
+      background: rgba(86, 203, 76, 0.15);
+      color: var(--accent-green);
+      border-color: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green-glow);
+    }
+
+    .track-container {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 12px;
+      min-height: 150px;
+      width: 100%;
+    }
+
+    @media (max-width: 380px) {
+      .track-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .track-info {
+        width: 100%;
+        align-items: center !important;
+        text-align: center !important;
+      }
+      .now-playing-box {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    .deck-slot {
+      position: relative;
+      width: 150px;
+      min-width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .turntable-container {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle at 50% 30%, #222731 0%, #14171d 70%, #0e1014 100%);
+      border-radius: 12px;
+      border: 1.5px solid #2e3543;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.15),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.8),
+        0 0 16px var(--accent-green-glow),
+        0 8px 18px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      display: none;
+    }
+
+    .turntable-container.active {
+      display: block !important;
+    }
+
+    .technics-branding {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 0.32rem;
+      font-weight: 800;
+      color: #d8dde6;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .technics-branding span {
+      color: var(--accent-green);
+      font-size: 0.26rem;
+      display: block;
+      font-weight: 700;
+      margin-top: -1px;
+    }
+
+    .technics-start-btn {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      width: 24px;
+      height: 14px;
+      background: linear-gradient(180deg, #3d4350, #1c2027);
+      border: 1px solid #4f5768;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .technics-start-btn::after {
+      content: "START·STOP";
+      font-size: 0.18rem;
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+
+    .technics-speed-btns {
+      position: absolute;
+      bottom: 23px;
+      left: 8px;
+      display: flex;
+      gap: 3px;
+      z-index: 4;
+    }
+
+    .speed-btn-dot {
+      width: 6px;
+      height: 6px;
+      background: linear-gradient(180deg, #444, #111);
+      border: 0.5px solid #666;
+      border-radius: 1px;
+    }
+
+    .speed-btn-dot.active {
+      background: var(--accent-green);
+      box-shadow: 0 0 4px var(--accent-green);
+    }
+
+    .technics-strobe-tower {
+      position: absolute;
+      bottom: 35px;
+      left: 8px;
+      width: 9px;
+      height: 9px;
+      background: radial-gradient(circle, #555 30%, #111 90%);
+      border: 1px solid #666;
+      border-radius: 50%;
+      z-index: 4;
+    }
+
+    .technics-strobe-light {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 3px;
+      height: 3px;
+      background-color: #333;
+      border-radius: 50%;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .turntable-container.playing .technics-strobe-light {
+      background-color: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    .technics-pitch-container {
+      position: absolute;
+      top: 32px;
+      right: 6px;
+      width: 9px;
+      height: 85px;
+      background: #0f1115;
+      border: 1px solid #282d38;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .pitch-track {
+      width: 2px;
+      height: 70px;
+      background: #252a35;
+      position: relative;
+    }
+
+    .pitch-fader-knob {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 7px;
+      height: 10px;
+      background: linear-gradient(180deg, #4f5666, #1a1d24);
+      border: 0.5px solid #788399;
+      border-radius: 1px;
+    }
+
+    .pitch-fader-knob::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 1px;
+      right: 1px;
+      height: 1.5px;
+      background: var(--accent-green);
+      transform: translateY(-50%);
+    }
+
+    .platter-rim {
+      position: absolute;
+      top: 17px;
+      left: 10px;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(#8a94a6 0deg 1.5deg, #11151c 1.5deg 3deg);
+      border: 1px solid #485263;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .platter-inner-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1a1d24 0%, #0e1014 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #080808 0%, #0d0d0d 50%, #080808 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .vinyl-label {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0d0d0d;
+    }
+
+    .vinyl-disc::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      border: 1px solid #111;
+      z-index: 3;
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      width: 42px;
+      height: 75px;
+      pointer-events: none;
+      z-index: 5;
+      transform-origin: 30px 10px;
+      transform: rotate(-32deg);
+      will-change: transform;
+    }
+
+    .tonearm.returning {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tonearm-base {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle, #4e5666 0%, #181b22 100%);
+      border-radius: 50%;
+      border: 1px solid #636e82;
+    }
+
+    .tonearm-counterweight {
+      position: absolute;
+      top: -4px;
+      right: 4px;
+      width: 9px;
+      height: 6px;
+      background: linear-gradient(90deg, #222, #777, #222);
+      border-radius: 2px;
+    }
+
+    .tonearm-stick {
+      position: absolute;
+      top: 10px;
+      right: 9px;
+      width: 16px;
+      height: 50px;
+      border-right: 2px solid #d1d6e0;
+      border-bottom: 2px solid #d1d6e0;
+      border-bottom-right-radius: 16px;
+    }
+
+    .tonearm-head {
+      position: absolute;
+      bottom: 2px;
+      left: -3px;
+      width: 8px;
+      height: 13px;
+      background: linear-gradient(135deg, #181b20, #3a4250);
+      border-radius: 2px 2px 4px 4px;
+      border: 0.5px solid #6a768c;
+      transform: rotate(22deg);
+    }
+
+    .turntable-container.playing .vinyl-disc {
+      animation: spinVinyl 4.5s linear infinite;
+      -webkit-animation: spinVinyl 4.5s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @-webkit-keyframes spinVinyl {
+      from { -webkit-transform: rotate(0deg); }
+      to { -webkit-transform: rotate(360deg); }
+    }
+
+    .reel-deck-container {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 150px;
+      height: 150px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+      display: none;
+    }
+
+    .reel-deck-container.active {
+      display: block !important;
+    }
+
+    .reel-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 150px;
+      height: 150px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .track-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .now-playing-box {
+      width: 100%;
+      height: 100%;
+      min-height: 150px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(86, 203, 76, 0.16);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      word-break: break-word;
+    }
+
+    .now-playing-cover {
+      width: 124px;
+      height: 124px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .now-playing-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .now-playing-artist {
+      font-size: 0.7rem;
+      color: var(--accent-green);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .now-playing-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .now-playing-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .about-card h2 {
+      color: var(--accent-green);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .download-buttons {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .download-btn {
+      width: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background-color: #1f2229;
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background-color: #272b35;
+      border-color: var(--accent-green);
+    }
+
+    .download-btn span {
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1;
+    }
+
+    .download-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .app-title-link {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      white-space: normal;
+      word-break: break-word;
+      transition: color 0.2s ease;
+    }
+
+    .app-title-link:hover {
+      color: var(--accent-green);
+      text-decoration: underline;
+    }
+
+    .facebook-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--fb-blue);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 6px;
+      border: none;
+    }
+
+    .facebook-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .expand-header {
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .expand-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .expand-arrow {
+      width: 22px;
+      height: 22px;
+      fill: var(--accent-green);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+    }
+
+    .expand-card.open .expand-arrow {
+      transform: rotate(180deg);
+    }
+
+    .expand-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease, margin-top 0.35s ease;
+      margin-top: 0;
+      width: 100%;
+    }
+
+    .expand-card.open .expand-content {
+      grid-template-rows: 1fr;
+      margin-top: 10px;
+    }
+
+    .expand-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .expand-inner iframe {
+      width: 100% !important;
+      max-width: 100% !important;
+      display: block;
+    }
+
+    .schedule-scroll-box {
+      width: 100%;
+      max-height: 540px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+    }
+
+    .partner-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent-green);
+      text-decoration: none;
+    }
+
+    .sticky-player-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 12px;
+      background: rgba(16, 18, 24, 0.72);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-top: 1px solid rgba(86, 203, 76, 0.24);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .sticky-player-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sticky-cover {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .sticky-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sticky-artist-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .sticky-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(160, 166, 178, 0.14);
+      color: var(--text-muted);
+      border: 1px solid rgba(160, 166, 178, 0.22);
+      flex-shrink: 0;
+    }
+
+    .sticky-live-pill.playing {
+      background: rgba(86, 203, 76, 0.16);
+      color: var(--accent-green);
+      border-color: rgba(86, 203, 76, 0.4);
+    }
+
+    .sticky-live-pill.loading {
+      background: rgba(255, 170, 0, 0.16);
+      color: var(--accent-loading);
+      border-color: rgba(255, 170, 0, 0.4);
+    }
+
+    .sticky-artist {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-green);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .sticky-timer.active {
+      color: var(--accent-green);
+      border-color: rgba(86, 203, 76, 0.28);
+    }
+
+    .sticky-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #5eff51, #4cb043);
+      color: #000000;
+      box-shadow: 0 4px 14px var(--accent-green-glow-intense);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sticky-play-btn:active {
+      transform: scale(0.93);
+    }
+
+    .sticky-play-btn.loading {
+      background: linear-gradient(145deg, #ffc033, #ff9900);
+      box-shadow: 0 4px 14px rgba(255, 170, 0, 0.35);
+    }
+
+    .sticky-play-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      display: block;
+    }
+  </style>
+
+  <style id="native-install-cards-style">
+    #nativeAppsCard, #nativeAppsCard .expand-header, #nativeAppsCard .expand-content,
+    #partnerAppsCard, #partnerAppsCard .expand-header, #partnerAppsCard .expand-content,
+    #iosShortcutCard, #iosShortcutCard .expand-header, #iosShortcutCard .expand-content {
+      border: 0 !important;
+    }
+    .native-apk-box {
+      background: linear-gradient(160deg, rgba(61, 220, 132, 0.12), rgba(22, 24, 29, 0.96) 55%);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .native-apk-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .native-apk-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(61, 220, 132, 0.16);
+      color: #3ddc84;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .native-apk-badge svg { width: 20px; height: 20px; fill: currentColor; }
+    .native-apk-title { font-size: 0.82rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .native-apk-sub { font-size: 0.7rem; color: var(--text-muted); line-height: 1.25; }
+    .native-apk-btn {
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #8ef084, var(--accent-green));
+      color: #091308;
+      font-size: 0.75rem;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ios-shortcut-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), var(--card-bg) 55%);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .ios-shortcut-steps {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .ios-shortcut-steps strong { color: #fff; }
+  </style>
+</head>
+
+<body>
+  <div class="app-wrapper">
+    <header>
+      <div class="logo-container">
+        <div class="lang-switcher">
+          <button id="langRoMobile" class="lang-btn" type="button">RO</button>
+          <button id="langEnMobile" class="lang-btn" type="button">EN</button>
+        </div>
+        <picture>
+          <source media="(max-width: 480px)" srcset="logo-small.png" />
+          <img src="logo.png" alt="Radio Sound TM Logo" />
+        </picture>
+        <button class="logo-play" id="playBtnLogoMobile" type="button" aria-label="Play/Pause Logo">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="desktop-layout-container">
+        <div class="left-column-desktop">
+          <div class="logo-container logo-desktop-only">
+            <div class="lang-switcher">
+              <button id="langRo" class="lang-btn" type="button">RO</button>
+              <button id="langEn" class="lang-btn" type="button">EN</button>
+            </div>
+            <picture>
+              <source media="(max-width: 480px)" srcset="logo-small.png" />
+              <img src="logo.png" alt="Radio Sound TM Logo" />
+            </picture>
+            <button class="logo-play" id="playBtnLogo" type="button" aria-label="Play/Pause Logo">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="right-column-desktop">
+          <div class="player-card">
+            <div class="status-vu-container">
+              <div class="vu-meter-vintage powered" id="vuCardL">
+                <div class="vu-dial">
+                  <svg viewBox="0 0 70 40" class="vu-svg">
+                    <path d="M 17 19.6 A 25 25 0 0 1 41.9 13" fill="none" stroke="#1a1815" stroke-width="1.6" stroke-dasharray="2.5 1" />
+                    <path d="M 41.9 13 A 25 25 0 0 1 53 19.6" fill="none" stroke="#d92b2b" stroke-width="2" />
+                    <text x="11" y="27" font-size="4.2" font-family="serif" font-weight="bold" fill="#2c251e">-10</text>
+                    <text x="41" y="9.5" font-size="4.2" font-family="serif" font-weight="bold" fill="#2c251e">0</text>
+                    <text x="54" y="27" font-size="4.2" font-family="serif" font-weight="bold" fill="#d92b2b">+5</text>
+                    <text x="35" y="23" font-size="5" font-family="sans-serif" font-weight="800" text-anchor="middle" fill="#4a3e31">VU</text>
+                    <text x="7" y="12" font-size="5" font-family="sans-serif" font-weight="900" fill="#2c251e">L</text>
+                    <line id="needleL" x1="35" y1="37" x2="35" y2="12" stroke="#e63900" stroke-width="1.2" stroke-linecap="round" transform="rotate(-42, 35, 37)" />
+                    <circle cx="35" cy="37" r="3.5" fill="#111111" stroke="#8a7356" stroke-width="0.8" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="status-badge" id="statusBadgeUI">
+                <span class="status-dot"></span>
+                <span id="txtOnAir">Off-Air</span>
+              </div>
+
+              <div class="vu-meter-vintage powered" id="vuCardR">
+                <div class="vu-dial">
+                  <svg viewBox="0 0 70 40" class="vu-svg">
+                    <path d="M 17 19.6 A 25 25 0 0 1 41.9 13" fill="none" stroke="#1a1815" stroke-width="1.6" stroke-dasharray="2.5 1" />
+                    <path d="M 41.9 13 A 25 25 0 0 1 53 19.6" fill="none" stroke="#d92b2b" stroke-width="2" />
+                    <text x="11" y="27" font-size="4.2" font-family="serif" font-weight="bold" fill="#2c251e">-10</text>
+                    <text x="41" y="9.5" font-size="4.2" font-family="serif" font-weight="bold" fill="#2c251e">0</text>
+                    <text x="54" y="27" font-size="4.2" font-family="serif" font-weight="bold" fill="#d92b2b">+5</text>
+                    <text x="35" y="23" font-size="5" font-family="sans-serif" font-weight="800" text-anchor="middle" fill="#4a3e31">VU</text>
+                    <text x="7" y="12" font-size="5" font-family="sans-serif" font-weight="900" fill="#2c251e">R</text>
+                    <line id="needleR" x1="35" y1="37" x2="35" y2="12" stroke="#e63900" stroke-width="1.2" stroke-linecap="round" transform="rotate(-42, 35, 37)" />
+                    <circle cx="35" cy="37" r="3.5" fill="#111111" stroke="#8a7356" stroke-width="0.8" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-switcher-bar">
+              <button id="btnTurntableDeck" class="deck-switch-btn active" type="button">Pick-up</button>
+              <button id="btnReelDeck" class="deck-switch-btn" type="button">Magnetofon</button>
+            </div>
+
+            <div class="track-container">
+              <div class="deck-slot">
+                <div class="turntable-container active" id="turntable">
+                  <div class="technics-branding">Technics<span>SL-1200MK2</span></div>
+                  <div class="technics-strobe-tower"><div class="technics-strobe-light"></div></div>
+                  <div class="technics-speed-btns">
+                    <div class="speed-btn-dot active"></div>
+                    <div class="speed-btn-dot"></div>
+                  </div>
+                  <div class="technics-start-btn"></div>
+                  <div class="technics-pitch-container">
+                    <div class="pitch-track"><div class="pitch-fader-knob"></div></div>
+                  </div>
+                  <div class="platter-rim">
+                    <div class="platter-inner-ring">
+                      <div class="vinyl-disc">
+                        <img id="trackArt" src="logo.png" alt="Album Cover" class="vinyl-label" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tonearm" id="tonearm">
+                    <div class="tonearm-counterweight"></div>
+                    <div class="tonearm-base"></div>
+                    <div class="tonearm-stick"></div>
+                    <div class="tonearm-head"></div>
+                  </div>
+                </div>
+
+                <div class="reel-deck-container" id="reelDeck">
+                  <canvas id="reelCanvas" class="reel-canvas" width="300" height="300"></canvas>
+                </div>
+              </div>
+
+              <div class="track-info">
+                <div class="now-playing-box">
+                  <img
+                    id="widgetCoverImg"
+                    src="logo.png"
+                    class="now-playing-cover"
+                    alt="Artwork"
+                  />
+                  <div class="now-playing-meta">
+                    <div class="now-playing-artist" id="streamStatusText">Radio Sound TM</div>
+                    <div class="now-playing-title" id="nowPlayingTitle">Live 24/7</div>
+                    <div class="now-playing-sub" id="nowPlayingSub">Analog Electronic Music · Timișoara</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <audio
+              id="radioAudio"
+              playsinline
+              webkit-playsinline
+              preload="none"
+              type="audio/mpeg"
+            ></audio>
+          </div>
+
+          <div class="about-card expand-card" id="nativeAppsCard">
+            <div class="expand-header" id="nativeAppsHeaderToggle">
+              <div class="expand-header-left">
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                <h2 id="txtNativeTitle">Aplicație nativă &amp; instalare</h2>
+              </div>
+              <svg class="expand-arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></svg>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner" style="display: flex; flex-direction: column; gap: 8px;">
+                <p id="txtNativeSubtitle" style="text-align: left;">
+                  Instalează Radio Sound TM direct pe telefon (APK Android sau scurtătură iPhone).
+                </p>
+
+                <div class="native-apk-box">
+                  <div class="native-apk-meta">
+                    <div class="native-apk-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M6.7 7.6 5.1 4.9a.5.5 0 0 1 .9-.5l1.6 2.7a7.5 7.5 0 0 1 8.8 0L18 4.4a.5.5 0 0 1 .9.5l-1.6 2.7A7.2 7.2 0 0 1 20 13H4a7.2 7.2 0 0 1 2.7-5.4ZM9.5 10.6a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8Zm5 0a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8ZM4 14.2h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-4.8Z"/></svg>
+                    </div>
+                    <div>
+                      <div class="native-apk-title">Radio Sound TM · Android APK</div>
+                      <div class="native-apk-sub" id="txtApkSub">Aplicație nativă · Fundal &amp; Android Auto</div>
+                    </div>
+                  </div>
+                  <a class="native-apk-btn" id="btnDownloadApk" href="https://github.com/radiosoundtm/releases/latest" target="_blank" rel="noopener noreferrer">Descarcă APK</a>
+                </div>
+
+                <div class="about-card expand-card ios-shortcut-card" id="iosShortcutCard" style="box-shadow: none; background: rgba(255,255,255,0.03);">
+                  <div class="expand-header" id="iosShortcutHeaderToggle">
+                    <div class="expand-header-left">
+                      <svg class="card-icon" viewBox="0 0 24 24"><path d="M16.4 12.8c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.5.8-3.2 2-1.4 2.4-.4 5.9 1 7.8.7.9 1.5 2 2.6 1.9 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-1.9.8-1.2 1.1-2.3 1.1-2.4-.1 0-2.3-.9-2.3-4.5ZM14.3 6.4c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2Z"/></svg>
+                      <h2 id="txtIosTitle">iPhone · Chrome (Scurtătură)</h2>
+                    </div>
+                    <svg class="expand-arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></svg>
+                  </div>
+                  <div class="expand-content">
+                    <div class="expand-inner">
+                      <ol class="ios-shortcut-steps" id="txtIosSteps">
+                        <li>În <strong>Chrome</strong> pe iPhone, apasă iconița <strong>Partajare</strong>.</li>
+                        <li>Alege <strong>Adaugă pe ecranul principal</strong> (<em>Add to Home Screen</em>).</li>
+                        <li>Apasă <strong>Adaugă</strong> pentru scurtătura <strong>Radio Sound TM</strong>.</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card expand-card" id="partnerAppsCard">
+            <div class="expand-header" id="partnerAppsHeaderToggle">
+              <div class="expand-header-left">
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3zm1 1.05V11h6.95A8.003 8.003 0 0 0 13 4.05z"/></svg>
+                <h2 id="txtPartnerTitle">Aplicații mobile și auto partenere</h2>
+              </div>
+              <svg class="expand-arrow" id="partnerAppsArrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></svg>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner">
+                <p id="txtPartnerSubtitle" style="margin-bottom: 8px; text-align: left;">
+                  Ascultă Radio Sound TM de pe telefon și în mașină prin aplicațiile partenere!
+                </p>
+
+                <div style="width: 100%; margin-top: 4px; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="background: rgba(160, 166, 178, 0.05); border: 1px solid rgba(160, 166, 178, 0.15); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
+                      <a href="https://onlineradiobox.com/ro/magic/" title="Radio online România" target="_blank" rel="noopener noreferrer" style="display: block; flex-shrink: 0;">
+                        <img src="https://cdn.onlineradiobox.com/img/b/88x31.png" alt="Radio online România" style="width: 88px; height: 31px; display: block;" />
+                      </a>
+                      <a href="https://onlineradiobox.com" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem; color: var(--text-main); text-decoration: none; font-weight: 600; white-space: normal; word-break: break-word; min-width: 0; line-height: 1.2;">Online Radio Box</a>
+                    </div>
+                    <div class="download-buttons">
+                      <a href="https://apps.apple.com/ro/app/online-radio-box-fm-radio-app/id1101437391?l=ro" target="_blank" rel="noopener noreferrer" class="download-btn" aria-label="Download iOS">
+                        <span>Download</span>
+                        <div style="display: flex; align-items: center; gap: 3px; justify-content: center;">
+                          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.83 5.4c.62-.75 1.04-1.79.93-2.83-.9.04-2.01.6-2.66 1.35-.58.67-1.09 1.74-.95 2.77 1 .08 2.06-.51 2.68-1.29z"/></svg>
+                          <span>iOS</span>
+                        </div>
+                      </a>
+                      <a href="https://play.google.com/store/apps/details?id=com.finallevel.radiobox&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="download-btn" aria-label="Download Android">
+                        <span>Download</span>
+                        <div style="display: flex; align-items: center; gap: 3px; justify-content: center;">
+                          <svg viewBox="0 0 24 24"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7C2 17.33 2.67 18 3.5 18S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-6.15l1.31-1.31c.19-.19.19-.51 0-.7-.19-.19-.51-.19-.7 0l-1.42 1.42C13.9 1.48 12.98 1.25 12 1.25s-1.9.23-2.77.61L7.81.44c-.19-.19-.51-.19-.7 0-.19.19-.19.51 0 .7l1.31 1.31C6.73 3.6 5.5 5.16 5.5 7h13c0-1.84-1.23-3.4-2.97-4.15zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
+                          <span>Android</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div style="background: rgba(160, 166, 178, 0.05); border: 1px solid rgba(160, 166, 178, 0.15); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;">
+                      <a
+                        class="mytuner-widget"
+                        title="Listen on myTuner radio!"
+                        href="https://mytuner-radio.com/?utm_source=widget&amp;utm_medium=button&amp;utm_campaign=64x64"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        style="background: rgb(249, 240, 240); width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; padding: 3px; margin: 0; box-sizing: border-box; cursor: pointer; border: 1px solid rgb(129, 127, 128); border-radius: 6px; flex-shrink: 0;"
+                      >
+                        <img src="https://static2.mytuner.mobi/static/widgets/mytuner-radio.png" alt="Listen on myTuner radio!" style="width: 24px; margin: 0 auto; display: block;" />
+                        <img src="https://static2.mytuner.mobi/static/widgets/mytuner-logo-90.png" alt="Listen of myTuner Radio!" style="width: 36px; margin: 1px auto; display: block;" />
+                      </a>
+                      <a href="https://mytuner-radio.com" target="_blank" rel="noopener noreferrer" class="app-title-link">myTuner</a>
+                    </div>
+                    <div class="download-buttons">
+                      <a href="https://apps.apple.com/ro/app/mytuner-radio-player-live-fm/id520502858" target="_blank" rel="noopener noreferrer" class="download-btn" aria-label="Download iOS">
+                        <span>Download</span>
+                        <div style="display: flex; align-items: center; gap: 3px; justify-content: center;">
+                          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.83 5.4c.62-.75 1.04-1.79.93-2.83-.9.04-2.01.6-2.66 1.35-.58.67-1.09 1.74-.95 2.77 1 .08 2.06-.51 2.68-1.29z"/></svg>
+                          <span>iOS</span>
+                        </div>
+                      </a>
+                      <a href="https://play.google.com/store/apps/details?id=com.appgeneration.itunerfree" target="_blank" rel="noopener noreferrer" class="download-btn" aria-label="Download Android">
+                        <span>Download</span>
+                        <div style="display: flex; align-items: center; gap: 3px; justify-content: center;">
+                          <svg viewBox="0 0 24 24"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7C2 17.33 2.67 18 3.5 18S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-6.15l1.31-1.31c.19-.19.19-.51 0-.7-.19-.19-.51-.19-.7 0l-1.42 1.42C13.9 1.48 12.98 1.25 12 1.25s-1.9.23-2.77.61L7.81.44c-.19-.19-.51-.19-.7 0-.19.19-.19.51 0 .7l1.31 1.31C6.73 3.6 5.5 5.16 5.5 7h13c0-1.84-1.23-3.4-2.97-4.15zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
+                          <span>Android</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card expand-card" id="aboutCard">
+            <div class="expand-header" id="aboutHeaderToggle">
+              <div class="expand-header-left">
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <h2 id="txtAboutHeader">Analog Electronic Music!</h2>
+              </div>
+              <svg class="expand-arrow" id="aboutArrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></svg>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner">
+                <div id="txtAboutBody" style="text-align: left; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted); font-size: 0.78rem; line-height: 1.4; padding: 4px 0;">
+                  <p>Pulsul electronic al underground-ului prinde viață aici. Radio Sound TM s-a născut din pasiune pură pentru ritmuri curate, bass adânc și cultură electronică autentică.</p>
+                  <p><strong style="color: var(--accent-green)">Genuri muzicale:</strong> Drum and Bass, Jungle, Breakbeat, Hip-Hop, Reggae, House, Deep-House, Tech-House, Techno, Trance, Dance, Jazz, Lo-Fi, transmise direct din Timișoara.</p>
+                  <p>Dă Play, urcă volumul și lasă muzica să vorbească pentru tine!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card expand-card" id="scheduleCard">
+            <div class="expand-header" id="scheduleHeaderToggle">
+              <div class="expand-header-left">
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                <h2 id="txtScheduleHeader">Program</h2>
+              </div>
+              <svg class="expand-arrow" id="scheduleArrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></svg>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner" style="background: transparent; border-radius: 8px;">
+                <div class="schedule-scroll-box">
+                  <iframe
+                    src="https://radio.radiosoundtm.online/public/radio_sound_tm/schedule/embed?theme=dark"
+                    width="100%"
+                    height="1100"
+                    style="border: none; background: transparent; display: block;"
+                    allowtransparency="true"
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card expand-card" id="historyCard">
+            <div class="expand-header" id="historyHeaderToggle">
+              <div class="expand-header-left">
+                <svg class="card-icon" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                <h2 id="txtHistoryHeader">Istoric Melodii</h2>
+              </div>
+              <svg class="expand-arrow" id="historyArrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></svg>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner" style="background: transparent; border-radius: 8px; overflow: hidden;">
+                <iframe
+                  src="https://radio.radiosoundtm.online/public/radio_sound_tm/history?theme=dark"
+                  width="100%"
+                  height="300"
+                  style="border: none; overflow: hidden; background: transparent"
+                  allowtransparency="true"
+                  scrolling="no"
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://www.facebook.com/profile.php?id=61585994210872"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="facebook-btn"
+            style="margin-top: 4px;"
+            aria-label="Urmărește-ne pe Facebook"
+          >
+            <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" /></svg>
+            Urmărește-ne pe Facebook
+          </a>
+        </div>
+      </div>
+
+      <div class="partner-container" style="gap: 15px;">
+        <a href="https://onlineradiobox.com/ro/magic/" title="Radio online România" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn.onlineradiobox.com/img/b/88x31.png" alt="Radio online România" style="width: 88px; height: 31px" />
+        </a>
+        <a
+          id="w6RrPcOnw6U8PDjDujDDrWFMw6V1T8OZeGTDpFkx"
+          class="mytuner-widget"
+          title="Listen on myTuner radio!"
+          href="https://mytuner-radio.com/?utm_source=widget&amp;utm_medium=button&amp;utm_campaign=64x64"
+          rel="noopener noreferrer"
+          target="_blank"
+          style="background: rgb(249, 240, 240); width: 64px; height: 64px; display: block; padding: 5px; margin: 0; box-sizing: border-box; cursor: pointer; border: 1px solid rgb(129, 127, 128); border-radius: 6px;"
+        >
+          <img src="https://static2.mytuner.mobi/static/widgets/mytuner-radio.png" alt="Listen on myTuner radio!" style="width: 37px; margin: 0 auto; display: block;" />
+          <img src="https://static2.mytuner.mobi/static/widgets/mytuner-logo-90.png" alt="Listen of myTuner Radio!" style="width: 54px; margin: 1px auto; display: block;" />
+        </a>
+      </div>
+
+      <footer>
+        <p id="txtFooterRights">&copy; 2027 Radio Sound TM. Toate drepturile rezervate.</p>
+        <a href="politica-de-cookies.html" id="txtCookieLink">Politica de Cookie-uri</a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="sticky-player-footer" id="stickyPlayerFooter" role="region" aria-label="Mini player Radio Sound TM">
+    <div class="sticky-player-inner">
+      <img id="stickyCoverImg" src="logo.png" alt="Artwork" class="sticky-cover" />
+      <div class="sticky-meta">
+        <div class="sticky-artist-row">
+          <span class="sticky-live-pill" id="stickyLivePill">OFF</span>
+          <span class="sticky-artist" id="stickyArtist">Radio Sound TM</span>
+        </div>
+        <div class="sticky-title" id="stickyTitle">Live 24/7</div>
+      </div>
+      <div class="sticky-timer" id="stickyTimer">00:00</div>
+      <button class="sticky-play-btn" id="stickyPlayBtn" type="button" aria-label="Play/Pause">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      ro: {
+        htmlLang: "ro",
+        pageTitle: "Radio Sound TM - Analog Electronic Music!",
+        metaDesc: "Radio Sound TM este frecvența ta de negăsit în altă parte. Descoperă muzică electronică underground de calitate superioară: Drum and Bass, Jungle, Breakbeat și House, transmise 24/7 direct din Timișoara.",
+        onAirConnected: "On-Air",
+        onAirOff: "Off-Air",
+        connectingText: "Se conectează...",
+        btnTurntable: "Pick-up",
+        btnReel: "Magnetofon",
+        nowPlayingSub: "Analog Electronic Music · Timișoara",
+        nativeTitle: "Aplicație nativă & instalare",
+        nativeSub: "Instalează Radio Sound TM direct pe telefon (APK Android sau scurtătură iPhone).",
+        apkSub: "Aplicație nativă · Fundal & Android Auto",
+        downloadApk: "Descarcă APK",
+        iosTitle: "iPhone · Chrome (Scurtătură)",
+        iosSteps: `
+          <li>În <strong>Chrome</strong> pe iPhone, apasă iconița <strong>Partajare</strong>.</li>
+          <li>Alege <strong>Adaugă pe ecranul principal</strong> (<em>Add to Home Screen</em>).</li>
+          <li>Apasă <strong>Adaugă</strong> pentru scurtătura <strong>Radio Sound TM</strong>.</li>
+        `,
+        partnerTitle: "Aplicații mobile și auto partenere",
+        partnerSub: "Ascultă Radio Sound TM de pe telefon și în mașină prin aplicațiile partenere!",
+        aboutHeader: "Analog Electronic Music!",
+        aboutBody: `
+          <p>Pulsul electronic al underground-ului prinde viață aici. Radio Sound TM s-a născut din pasiune pură pentru ritmuri curate, bass adânc și cultură electronică autentică.</p>
+          <p><strong style="color: var(--accent-green);">Genuri muzicale:</strong> Drum and Bass, Jungle, Breakbeat, Hip-Hop, Reggae, House, Deep-House, Tech-House, Techno, Trance, Dance, Jazz, Lo-Fi, transmise direct din Timișoara.</p>
+          <p>Dă Play, urcă volumul și lasă muzica să vorbească pentru tine!</p>
+        `,
+        scheduleHeader: "Program",
+        historyHeader: "Istoric Melodii",
+        footerRights: "&copy; 2027 Radio Sound TM. Toate drepturile rezervate.",
+        cookieLink: "Politica de Cookie-uri",
+      },
+      en: {
+        htmlLang: "en",
+        pageTitle: "Radio Sound TM - Analog Electronic Music!",
+        metaDesc: "Radio Sound TM is your go-to underground electronic music station. Discover high-quality Drum and Bass, Jungle, Breakbeat, and House 24/7 live from Timișoara.",
+        onAirConnected: "On-Air",
+        onAirOff: "Off-Air",
+        connectingText: "Connecting...",
+        btnTurntable: "Turntable",
+        btnReel: "Reel-to-Reel",
+        nowPlayingSub: "Analog Electronic Music · Timișoara",
+        nativeTitle: "Native App & Install",
+        nativeSub: "Install Radio Sound TM directly on your phone (Android APK or iPhone shortcut).",
+        apkSub: "Native app · Background & Android Auto",
+        downloadApk: "Download APK",
+        iosTitle: "iPhone · Chrome (Shortcut)",
+        iosSteps: `
+          <li>In <strong>Chrome</strong> on iPhone, tap the <strong>Share</strong> icon.</li>
+          <li>Select <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> for the <strong>Radio Sound TM</strong> shortcut.</li>
+        `,
+        partnerTitle: "Partner Mobile & Car Apps",
+        partnerSub: "Listen to Radio Sound TM on your phone and in your car via our partner apps!",
+        aboutHeader: "Analog Electronic Music!",
+        aboutBody: `
+          <p>The electronic pulse of the underground comes to life here. Radio Sound TM was born from pure passion for crisp rhythms, deep bass, and authentic electronic culture.</p>
+          <p><strong style="color: var(--accent-green);">Music Genres:</strong> Drum and Bass, Jungle, Breakbeat, Hip-Hop, Reggae, House, Deep-House, Tech-House, Techno, Trance, Dance, Jazz, Lo-Fi, streaming live from Timișoara.</p>
+          <p>Hit Play, turn up the volume, and let the music speak for you!</p>
+        `,
+        scheduleHeader: "Schedule",
+        historyHeader: "Song History",
+        footerRights: "&copy; 2027 Radio Sound TM. All rights reserved.",
+        cookieLink: "Cookie Policy",
+      },
+    };
+
+    let currentLang = "ro";
+    let isPlaying = false;
+    let isBuffering = false;
+    let isReconnecting = false;
+    let intentionalPause = false;
+    let sessionStartMs = null;
+    let timerInterval = null;
+
+    function formatTimer(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const mm = String(m).padStart(2, "0");
+      const ss = String(sec).padStart(2, "0");
+      return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+    }
+
+    function updateStickyTimerUI() {
+      const timerEl = document.getElementById("stickyTimer");
+      if (!timerEl) return;
+      if (isPlaying && sessionStartMs) {
+        const elapsedSec = (Date.now() - sessionStartMs) / 1000;
+        timerEl.textContent = formatTimer(elapsedSec);
+        timerEl.classList.add("active");
+      } else {
+        timerEl.textContent = "00:00";
+        timerEl.classList.remove("active");
+      }
+    }
+
+    function startSessionTimer() {
+      if (!sessionStartMs) sessionStartMs = Date.now();
+      updateStickyTimerUI();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(updateStickyTimerUI, 1000);
+    }
+
+    function stopSessionTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      sessionStartMs = null;
+      updateStickyTimerUI();
+    }
+
+    function syncStickyPlayerUI(artist, title, art) {
+      const stickyCover = document.getElementById("stickyCoverImg");
+      const stickyArtist = document.getElementById("stickyArtist");
+      const stickyTitle = document.getElementById("stickyTitle");
+      const stickyBtn = document.getElementById("stickyPlayBtn");
+      const stickyPill = document.getElementById("stickyLivePill");
+
+      if (stickyCover && art) stickyCover.src = art;
+      if (stickyArtist && artist) stickyArtist.textContent = artist;
+      if (stickyTitle && title) stickyTitle.textContent = title;
+
+      if (stickyBtn) {
+        stickyBtn.classList.toggle("loading", isBuffering);
+        stickyBtn.innerHTML = isPlaying
+          ? '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+          : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+      }
+
+      if (stickyPill) {
+        stickyPill.classList.remove("playing", "loading");
+        if (isBuffering) {
+          stickyPill.classList.add("loading");
+          stickyPill.textContent = "SYNC";
+        } else if (isPlaying) {
+          stickyPill.classList.add("playing");
+          stickyPill.textContent = "LIVE";
+        } else {
+          stickyPill.textContent = "OFF";
+        }
+      }
+    }
+
+    function updateOnAirLabelText() {
+      const t = translations[currentLang];
+      const txtOnAir = document.getElementById("txtOnAir");
+      const statusBadgeUI = document.getElementById("statusBadgeUI");
+      if (!txtOnAir || !statusBadgeUI) return;
+
+      if (isPlaying && !isBuffering) {
+        txtOnAir.textContent = t.onAirConnected;
+        statusBadgeUI.className = "status-badge connected";
+      } else if (isBuffering) {
+        txtOnAir.textContent = t.connectingText;
+        statusBadgeUI.className = "status-badge buffering";
+      } else {
+        txtOnAir.textContent = t.onAirOff;
+        statusBadgeUI.className = "status-badge";
+      }
+      syncStickyPlayerUI();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      try { localStorage.setItem("userLang", lang); } catch (_) {}
+      const t = translations[lang];
+      if (!t) return;
+
+      document.documentElement.setAttribute("lang", t.htmlLang);
+      const map = {
+        pageTitle: t.pageTitle,
+        txtOnAir: isPlaying && !isBuffering ? t.onAirConnected : isBuffering ? t.connectingText : t.onAirOff,
+        btnTurntableDeck: t.btnTurntable,
+        btnReelDeck: t.btnReel,
+        nowPlayingSub: t.nowPlayingSub,
+        txtNativeTitle: t.nativeTitle,
+        txtNativeSubtitle: t.nativeSub,
+        txtApkSub: t.apkSub,
+        btnDownloadApk: t.downloadApk,
+        txtIosTitle: t.iosTitle,
+        txtPartnerTitle: t.partnerTitle,
+        txtPartnerSubtitle: t.partnerSub,
+        txtAboutHeader: t.aboutHeader,
+        txtScheduleHeader: t.scheduleHeader,
+        txtHistoryHeader: t.historyHeader,
+        txtCookieLink: t.cookieLink,
+      };
+      for (const [id, val] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+      const metaDesc = document.getElementById("metaDesc");
+      if (metaDesc) metaDesc.setAttribute("content", t.metaDesc);
+      const iosSteps = document.getElementById("txtIosSteps");
+      if (iosSteps) iosSteps.innerHTML = t.iosSteps;
+      const aboutBody = document.getElementById("txtAboutBody");
+      if (aboutBody) aboutBody.innerHTML = t.aboutBody;
+      const footer = document.getElementById("txtFooterRights");
+      if (footer) footer.innerHTML = t.footerRights;
+
+      ["langRo", "langRoMobile"].forEach((id) => document.getElementById(id)?.classList.toggle("active", lang === "ro"));
+      ["langEn", "langEnMobile"].forEach((id) => document.getElementById(id)?.classList.toggle("active", lang === "en"));
+      syncStickyPlayerUI();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+
+      let savedLang = null;
+      try { savedLang = localStorage.getItem("userLang"); } catch (_) {}
+      const browserLang = (navigator.language || "").toLowerCase();
+      currentLang = savedLang === "ro" || savedLang === "en" ? savedLang : (browserLang.startsWith("en") ? "en" : "ro");
+
+      ["langRo", "langRoMobile"].forEach((id) => document.getElementById(id)?.addEventListener("click", () => setLanguage("ro")));
+      ["langEn", "langEnMobile"].forEach((id) => document.getElementById(id)?.addEventListener("click", () => setLanguage("en")));
+      setLanguage(currentLang);
+
+      const btnTurntableDeck = document.getElementById("btnTurntableDeck");
+      const btnReelDeck = document.getElementById("btnReelDeck");
+      const turntableEl = document.getElementById("turntable");
+      const reelDeckEl = document.getElementById("reelDeck");
+
+      btnTurntableDeck?.addEventListener("click", () => {
+        btnTurntableDeck.classList.add("active");
+        btnReelDeck?.classList.remove("active");
+        turntableEl?.classList.add("active");
+        reelDeckEl?.classList.remove("active");
+      });
+
+      btnReelDeck?.addEventListener("click", () => {
+        btnReelDeck.classList.add("active");
+        btnTurntableDeck?.classList.remove("active");
+        turntableEl?.classList.remove("active");
+        reelDeckEl?.classList.add("active");
+        drawReelDeck();
+      });
+
+      document.querySelectorAll(".expand-header").forEach((header) => {
+        header.addEventListener("click", function (e) {
+          e.stopPropagation();
+          this.closest(".expand-card")?.classList.toggle("open");
+        });
+      });
+
+      const streamMp3Url = "https://radio.radiosoundtm.online/listen/radio_sound_tm/radio.mp3";
+      const audio = document.getElementById("radioAudio");
+      const playBtnLogo = document.getElementById("playBtnLogo");
+      const playBtnLogoMobile = document.getElementById("playBtnLogoMobile");
+      const stickyPlayBtn = document.getElementById("stickyPlayBtn");
+      const turntable = document.getElementById("turntable");
+      const tonearmEl = document.getElementById("tonearm");
+      const needleL = document.getElementById("needleL");
+      const needleR = document.getElementById("needleR");
+      const reelCanvas = document.getElementById("reelCanvas");
+      const reelCtx = reelCanvas ? reelCanvas.getContext("2d") : null;
+
+      let reelAngle = 0;
+      function drawReelDeck() {
+        if (!reelCtx) return;
+        reelCtx.clearRect(0, 0, 300, 300);
+
+        const deckX = 28, deckY = 42, deckW = 244, deckH = 252;
+        const chassisGrad = reelCtx.createLinearGradient(deckX, deckY, deckX + deckW, deckY + deckH);
+        chassisGrad.addColorStop(0, "#f1f5f9");
+        chassisGrad.addColorStop(0.5, "#cbd5e1");
+        chassisGrad.addColorStop(1, "#64748b");
+
+        reelCtx.fillStyle = chassisGrad;
+        reelCtx.beginPath();
+        reelCtx.roundRect(deckX, deckY, deckW, deckH, 16);
+        reelCtx.fill();
+        reelCtx.lineWidth = 2.4;
+        reelCtx.strokeStyle = "#334155";
+        reelCtx.stroke();
+
+        const leftX = 67, leftY = 70, rightX = 233, rightY = 70, radius = 71;
+        const headY = deckY + 104, headH = 20;
+
+        reelCtx.beginPath();
+        reelCtx.moveTo(leftX + 4, leftY + 32);
+        reelCtx.lineTo(138, headY + headH);
+        reelCtx.lineTo(162, headY + headH);
+        reelCtx.lineTo(rightX - 4, rightY + 32);
+        reelCtx.lineWidth = 2.8;
+        reelCtx.strokeStyle = "#000000";
+        reelCtx.stroke();
+
+        function drawRevoxReel(x, y, angle) {
+          reelCtx.save();
+          reelCtx.translate(x, y);
+          reelCtx.rotate(angle);
+          reelCtx.beginPath();
+          reelCtx.arc(0, 0, radius, 0, Math.PI * 2);
+          reelCtx.fillStyle = "#111827";
+          reelCtx.fill();
+
+          const flangeRadius = radius - 3;
+          const grad = reelCtx.createRadialGradient(0, 0, flangeRadius - 20, 0, 0, flangeRadius);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.25, "#e2e8f0");
+          grad.addColorStop(0.7, "#94a3b8");
+          grad.addColorStop(1, "#475569");
+          reelCtx.beginPath();
+          reelCtx.arc(0, 0, flangeRadius, 0, Math.PI * 2);
+          reelCtx.fillStyle = grad;
+          reelCtx.fill();
+
+          for (let i = 0; i < 3; i++) {
+            reelCtx.save();
+            reelCtx.rotate((Math.PI * 2 * i) / 3);
+            reelCtx.beginPath();
+            reelCtx.moveTo(0, -15);
+            reelCtx.bezierCurveTo(12, -15, 15, -42, 0, -50);
+            reelCtx.bezierCurveTo(-15, -42, -12, -15, 0, -15);
+            reelCtx.globalCompositeOperation = "destination-out";
+            reelCtx.fillStyle = "#000000";
+            reelCtx.fill();
+            reelCtx.globalCompositeOperation = "source-over";
+            reelCtx.restore();
+          }
+
+          reelCtx.beginPath();
+          reelCtx.arc(0, 0, 15, 0, Math.PI * 2);
+          reelCtx.fillStyle = "#cbd5e1";
+          reelCtx.fill();
+          reelCtx.restore();
+        }
+
+        drawRevoxReel(leftX, leftY, reelAngle);
+        drawRevoxReel(rightX, rightY, reelAngle);
+
+        reelCtx.fillStyle = "#334155";
+        reelCtx.fillRect(138, headY, 24, headH);
+        reelCtx.fillStyle = "#1e293b";
+        reelCtx.font = "800 8.4px Inter, sans-serif";
+        reelCtx.textAlign = "center";
+        reelCtx.fillText("REVOX B77", 150, headY + 34);
+
+        const panelY = deckY + 166;
+        reelCtx.fillStyle = "#cbd5e1";
+        reelCtx.fillRect(deckX + 8, panelY, deckW - 16, 60);
+        const labels = ["REC", "PLAY", "STOP", "FF", "REW", "PAUSE"];
+        labels.forEach((lbl, i) => {
+          const bx = 66 + i * 28.4;
+          const active = (i === 1 && isPlaying) || (i === 2 && !isPlaying);
+          reelCtx.fillStyle = active ? "#56cb4c" : "#1e293b";
+          reelCtx.fillRect(bx, panelY + 21, 26, 17);
+          reelCtx.fillStyle = active ? "#000" : "#fff";
+          reelCtx.font = "700 5.2px Inter, sans-serif";
+          reelCtx.fillText(lbl, bx + 13, panelY + 30);
+        });
+      }
+
+      let currentLoadedSong = "", trackStartTime = Date.now(), loopRunning = false;
+      let currentArmAngle = -32, targetArmAngle = -32, currentAngleL = -42, currentAngleR = -42, velL = 0, velR = 0;
+
+      let reconnectTimeout = null;
+      let stallTimer = null;
+      let reconnectAttempts = 0;
+      let lastStreamProgressMs = 0;
+      let progressCheckInterval = null;
+
+      function clearReconnectTimers() {
+        clearTimeout(reconnectTimeout);
+        reconnectTimeout = null;
+        clearTimeout(stallTimer);
+        stallTimer = null;
+      }
+
+      function armStallTimer(ms = 14000) {
+        clearTimeout(stallTimer);
+        if (!isPlaying || intentionalPause) return;
+        stallTimer = setTimeout(() => {
+          if (isPlaying && !intentionalPause && !isReconnecting && audio.readyState < 3) {
+            scheduleReconnect("stall-timeout");
+          }
+        }, ms);
+      }
+
+      function startProgressMonitor() {
+        clearInterval(progressCheckInterval);
+        lastStreamProgressMs = Date.now();
+        progressCheckInterval = setInterval(() => {
+          if (!isPlaying || intentionalPause || isReconnecting || document.hidden) return;
+          if (audio.paused && navigator.onLine !== false) {
+            scheduleReconnect("paused-unexpected");
+          } else if (Date.now() - lastStreamProgressMs > 25000 && audio.readyState < 3) {
+            scheduleReconnect("frozen-buffer");
+          }
+        }, 5000);
+      }
+
+      function stopProgressMonitor() {
+        clearInterval(progressCheckInterval);
+        progressCheckInterval = null;
+      }
+
+      function updateMediaSession(artist, title, artworkUrl) {
+        if (!("mediaSession" in navigator)) return;
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title,
+          artist,
+          album: "Radio Sound TM",
+          artwork: [96, 128, 192, 256, 512].map((s) => ({ src: artworkUrl, sizes: `${s}x${s}`, type: "image/png" })),
+        });
+        navigator.mediaSession.setActionHandler("play", () => { if (!isPlaying) togglePlay(); });
+        navigator.mediaSession.setActionHandler("pause", () => { stopPlaybackUI(); });
+        navigator.mediaSession.setActionHandler("stop", () => { stopPlaybackUI(); });
+      }
+
+      async function updateMetadata() {
+        try {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 4000);
+          const res = await fetch("https://radio.radiosoundtm.online/api/nowplaying/radio_sound_tm", { signal: controller.signal });
+          clearTimeout(tid);
+          if (!res.ok) return;
+          const data = await res.json();
+
+          const np = data?.now_playing;
+          const rawArtist = (np?.song?.artist || "").trim();
+          const rawTitle = (np?.song?.title || "").trim();
+          const songText = (rawArtist || rawTitle) ? `${rawArtist} - ${rawTitle}` : "";
+
+          let serverArt = np?.art || np?.song?.art || "";
+          if (serverArt.startsWith("/")) serverArt = "https://radio.radiosoundtm.online" + serverArt;
+          if (serverArt.startsWith("http:")) serverArt = serverArt.replace("http:", "https:");
+
+          const trackArt = document.getElementById("trackArt");
+          const widgetCoverImg = document.getElementById("widgetCoverImg");
+          const titleEl = document.getElementById("nowPlayingTitle");
+          const streamStatusText = document.getElementById("streamStatusText");
+
+          if (!songText.trim() || songText === " - ") {
+            if (trackArt) trackArt.src = "logo.png";
+            if (widgetCoverImg) widgetCoverImg.src = "logo.png";
+            if (titleEl) titleEl.textContent = "Analog Electronic Music";
+            if (streamStatusText) streamStatusText.textContent = "Radio Sound TM";
+            syncStickyPlayerUI("Radio Sound TM", "Analog Electronic Music", "logo.png");
+            updateMediaSession("Radio Sound TM", "Analog Electronic Music", "logo.png");
+            currentLoadedSong = "";
+            return;
+          }
+
+          if (songText !== currentLoadedSong) {
+            currentLoadedSong = songText;
+            trackStartTime = Date.now();
+            const cleanTitle = rawTitle.replace(/\.(mp3|wav|flac|m4a|aac|ogg)$/i, "").trim() || "Analog Electronic Music";
+            let artist = rawArtist || "Radio Sound TM";
+            if (artist.toLowerCase() === "underground station") {
+              artist = "Analog Electronic Music";
+            }
+            if (titleEl) titleEl.textContent = cleanTitle;
+            if (streamStatusText) streamStatusText.textContent = artist;
+            const art = serverArt || "logo.png";
+            if (trackArt) trackArt.src = art;
+            if (widgetCoverImg) widgetCoverImg.src = art;
+            syncStickyPlayerUI(artist, cleanTitle, art);
+            updateMediaSession(artist, cleanTitle, art);
+          }
+        } catch (_) {}
+      }
+
+      (async function loopMetadata() {
+        await updateMetadata();
+        setTimeout(loopMetadata, 10000);
+      })();
+
+      function animationLoop() {
+        if (isPlaying) reelAngle += 0.04;
+        drawReelDeck();
+        if (!isPlaying) { loopRunning = false; return; }
+        if (document.hidden) { requestAnimationFrame(animationLoop); return; }
+
+        if (!isBuffering) {
+          tonearmEl?.classList.remove("returning");
+          const elapsed = (Date.now() - trackStartTime) / 1000;
+          targetArmAngle = -20 + 26 * Math.min(1, Math.max(0, (elapsed % 900) / 900));
+        } else {
+          targetArmAngle = -32;
+        }
+        currentArmAngle += (targetArmAngle - currentArmAngle) * 0.03;
+        if (tonearmEl) tonearmEl.style.transform = `rotate(${currentArmAngle.toFixed(3)}deg)`;
+
+        const now = Date.now();
+        const targetAngleL = isBuffering ? -42 : Math.max(-42, Math.min(8, -22 + Math.sin(now / 130) * 18 + Math.sin(now / 55) * 8));
+        const targetAngleR = isBuffering ? -42 : Math.max(-42, Math.min(8, -22 + Math.cos(now / 145) * 17 + Math.sin(now / 65) * 8));
+
+        velL = (velL + (targetAngleL - currentAngleL) * (targetAngleL > currentAngleL ? 0.6 : 0.15)) * 0.5;
+        velR = (velR + (targetAngleR - currentAngleR) * (targetAngleR > currentAngleR ? 0.6 : 0.15)) * 0.5;
+        currentAngleL += velL;
+        currentAngleR += velR;
+        needleL?.setAttribute("transform", `rotate(${currentAngleL.toFixed(1)}, 35, 37)`);
+        needleR?.setAttribute("transform", `rotate(${currentAngleR.toFixed(1)}, 35, 37)`);
+
+        requestAnimationFrame(animationLoop);
+      }
+
+      function setBufferingUI(state) {
+        isBuffering = state;
+        [playBtnLogo, playBtnLogoMobile].forEach((b) => b?.classList.toggle("loading", state));
+        turntable?.classList.toggle("playing", isPlaying && !state);
+        updateOnAirLabelText();
+      }
+
+      function openStreamSource(bustCache = false) {
+        if (!audio) return;
+        const url = bustCache ? `${streamMp3Url}?t=${Date.now()}` : streamMp3Url;
+        audio.src = url;
+        audio.load();
+        return audio.play();
+      }
+
+      function scheduleReconnect(reason = "network") {
+        if (!isPlaying || intentionalPause) return;
+        if (isReconnecting && reconnectTimeout) return;
+
+        isReconnecting = true;
+        clearReconnectTimers();
+        setBufferingUI(true);
+
+        try { audio.pause(); } catch (_) {}
+
+        const delay = Math.min(1500 * Math.pow(1.6, reconnectAttempts), 15000);
+        reconnectAttempts++;
+        console.warn(`[RadioSoundTM] Reconnect (${reason}), attempt #${reconnectAttempts} in ${Math.round(delay)}ms`);
+
+        reconnectTimeout = setTimeout(() => {
+          reconnectTimeout = null;
+          if (!isPlaying || intentionalPause) {
+            isReconnecting = false;
+            return;
+          }
+
+          const bust = reconnectAttempts > 1;
+          const p = openStreamSource(bust);
+          if (!p) {
+            isReconnecting = false;
+            return;
+          }
+
+          p.then(() => {
+            isReconnecting = false;
+            reconnectAttempts = 0;
+            lastStreamProgressMs = Date.now();
+            setBufferingUI(false);
+            startSessionTimer();
+            armStallTimer(14000);
+          }).catch((err) => {
+            isReconnecting = false;
+            if (err?.name !== "AbortError") {
+              scheduleReconnect("play-fail");
+            }
+          });
+        }, delay);
+      }
+
+      window.addEventListener("online", () => {
+        if (isPlaying && !intentionalPause) {
+          reconnectAttempts = 0;
+          scheduleReconnect("online");
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && isPlaying && !intentionalPause) {
+          lastStreamProgressMs = Date.now();
+          if (audio.paused && !isReconnecting) {
+            scheduleReconnect("resume");
+          }
+        }
+      });
+
+      if (audio) {
+        audio.addEventListener("timeupdate", () => { lastStreamProgressMs = Date.now(); });
+        audio.addEventListener("progress", () => { lastStreamProgressMs = Date.now(); });
+        audio.addEventListener("waiting", () => {
+          if (!isPlaying || intentionalPause) return;
+          setBufferingUI(true);
+          armStallTimer(14000);
+        });
+        audio.addEventListener("playing", () => {
+          if (!isPlaying) return;
+          clearReconnectTimers();
+          isReconnecting = false;
+          reconnectAttempts = 0;
+          lastStreamProgressMs = Date.now();
+          setBufferingUI(false);
+          startSessionTimer();
+        });
+        audio.addEventListener("stalled", () => {
+          if (!isPlaying || intentionalPause) return;
+          armStallTimer(12000);
+        });
+        audio.addEventListener("error", () => {
+          if (!isPlaying || intentionalPause) return;
+          const code = audio.error?.code || 0;
+          scheduleReconnect(`err-${code}`);
+        });
+        audio.addEventListener("ended", () => {
+          if (!isPlaying || intentionalPause) return;
+          scheduleReconnect("ended");
+        });
+        audio.addEventListener("pause", () => {
+          if (isPlaying && !isReconnecting && !intentionalPause) {
+            scheduleReconnect("external-pause");
+          }
+        });
+      }
+
+      function togglePlay() {
+        if (!audio) return;
+
+        if (!isPlaying) {
+          isPlaying = true;
+          intentionalPause = false;
+          isReconnecting = false;
+          reconnectAttempts = 0;
+          clearReconnectTimers();
+          if (!currentLoadedSong) trackStartTime = Date.now();
+          tonearmEl?.classList.remove("returning");
+          setBufferingUI(true);
+          updateOnAirLabelText();
+          startProgressMonitor();
+          armStallTimer(14000);
+
+          [playBtnLogo, playBtnLogoMobile].forEach((btn) => {
+            if (!btn) return;
+            btn.classList.add("active-press");
+            btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+          });
+
+          const p = openStreamSource(false);
+          const startLoop = () => {
+            clearReconnectTimers();
+            isReconnecting = false;
+            reconnectAttempts = 0;
+            lastStreamProgressMs = Date.now();
+            setBufferingUI(false);
+            startSessionTimer();
+            if (!loopRunning) { loopRunning = true; animationLoop(); }
+          };
+
+          if (p) {
+            p.then(startLoop).catch((e) => {
+              if (e?.name !== "AbortError") {
+                scheduleReconnect("initial-play-fail");
+              }
+            });
+          } else {
+            startLoop();
+          }
+        } else {
+          stopPlaybackUI();
+        }
+      }
+
+      function stopPlaybackUI() {
+        intentionalPause = true;
+        isReconnecting = false;
+        clearReconnectTimers();
+        stopProgressMonitor();
+        stopSessionTimer();
+
+        if (audio) {
+          audio.pause();
+          audio.removeAttribute("src");
+          audio.load();
+        }
+        isPlaying = false;
+        reconnectAttempts = 0;
+        setBufferingUI(false);
+        updateOnAirLabelText();
+
+        [playBtnLogo, playBtnLogoMobile].forEach((btn) => {
+          if (!btn) return;
+          btn.classList.remove("active-press");
+          btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        });
+        turntable?.classList.remove("playing");
+        currentArmAngle = -32;
+        targetArmAngle = -32;
+        if (tonearmEl) {
+          tonearmEl.classList.add("returning");
+          tonearmEl.style.transform = "rotate(-32deg)";
+        }
+        if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
+        drawReelDeck();
+      }
+
+      playBtnLogo?.addEventListener("click", (e) => { e.preventDefault(); togglePlay(); });
+      playBtnLogoMobile?.addEventListener("click", (e) => { e.preventDefault(); togglePlay(); });
+      stickyPlayBtn?.addEventListener("click", (e) => { e.preventDefault(); togglePlay(); });
+
+      drawReelDeck();
+      syncStickyPlayerUI("Radio Sound TM", "Analog Electronic Music", "logo.png");
+      if (!loopRunning) { loopRunning = true; animationLoop(); }
+    });
+  </script>
+</body>
+</html>
