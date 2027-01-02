@@ -2185,6 +2185,7 @@ let audioCtx = null;
 let analyser = null;
 let mediaSourceConnected = false;
 let analyserBlocked = false;
+let fallbackLogged = false;
 let silentFramesCount = 0;
 
 let currentLoadedSong = "";
@@ -2321,6 +2322,7 @@ src.connect(analyser);
 analyser.connect(audioCtx.destination);
 mediaSourceConnected = true;
 analyserBlocked = false;
+fallbackLogged = false;
 silentFramesCount = 0;
 }
 } catch (e) {
@@ -2425,9 +2427,21 @@ silentFramesCount = 0;
 silentFramesCount++;
 if (silentFramesCount > 180) {
 analyserBlocked = true;
+if (!fallbackLogged) {
+fallbackLogged = true;
+console.warn("[RadioSoundTM] Analyser primeste doar zerouri (CORS/redirect/stream). Folosesc fallback animat.");
 }
 }
 }
+}
+
+window.__radioDebug = {
+ctxState: audioCtx ? audioCtx.state : "none",
+mediaSourceConnected,
+analyserBlocked,
+silentFramesCount,
+hasValidData
+};
 
 const now = Date.now();
 if (!hasValidData && !isBuffering) {
@@ -2586,6 +2600,11 @@ if (watchdogInterval) clearInterval(watchdogInterval);
 if (audio) {
 audio.addEventListener("waiting", () => {
 if (isPlaying && !isReconnecting) setBufferingUI(true);
+});
+audio.addEventListener("canplay", () => {
+if (isPlaying && audioCtx && audioCtx.state === "suspended") {
+audioCtx.resume().catch(() => {});
+}
 });
 audio.addEventListener("playing", () => {
 if (isPlaying) {
