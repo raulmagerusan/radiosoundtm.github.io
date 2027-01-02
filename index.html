@@ -73,6 +73,7 @@
       user-select: none;
       -webkit-user-select: none;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       background-image:
         radial-gradient(circle at 50% 15%, rgba(86, 203, 76, 0.05) 0%, transparent 45%),
@@ -426,28 +427,11 @@
     .track-container {
       display: flex;
       flex-direction: row;
-      align-items: stretch;
+      align-items: center;
       justify-content: flex-start;
-      gap: 12px;
-      min-height: 150px;
+      gap: 10px;
+      min-height: 132px;
       width: 100%;
-    }
-
-    @media (max-width: 380px) {
-      .track-container {
-        flex-direction: column;
-        align-items: center;
-      }
-      .track-info {
-        width: 100%;
-        align-items: center !important;
-        text-align: center !important;
-      }
-      .now-playing-box {
-        flex-direction: column;
-        text-align: center;
-        justify-content: center;
-      }
     }
 
     .deck-slot {
@@ -795,26 +779,26 @@
 
     .now-playing-box {
       width: 100%;
-      height: 100%;
-      min-height: 150px;
+      height: auto;
+      min-height: 132px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(86, 203, 76, 0.16);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 10px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       word-break: break-word;
     }
 
     .now-playing-cover {
-      width: 124px;
-      height: 124px;
-      border-radius: 12px;
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1px solid var(--border-color);
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
     .now-playing-meta {
@@ -822,30 +806,100 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .now-playing-artist {
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       color: var(--accent-green);
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .now-playing-title {
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.25;
-      white-space: normal;
-      word-break: break-word;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
     }
 
     .now-playing-sub {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       color: var(--text-muted);
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .app-wrapper,
+      .desktop-layout-container,
+      .left-column-desktop,
+      .right-column-desktop {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .player-card,
+      .about-card {
+        width: 100%;
+        padding: 12px 10px;
+        border-radius: 14px;
+      }
+
+      .track-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        min-height: 0;
+      }
+
+      .now-playing-box {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        min-height: 0;
+        padding: 8px 10px;
+        gap: 10px;
+      }
+
+      .now-playing-cover {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+      }
+
+      .now-playing-title {
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .now-playing-box {
+        min-height: 150px;
+        padding: 12px;
+        gap: 14px;
+      }
+
+      .now-playing-cover {
+        width: 112px;
+        height: 112px;
+      }
     }
 
     .about-card h2 {
@@ -1200,6 +1254,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .native-apk-meta {
       display: flex;
@@ -1374,7 +1429,7 @@
                   />
                   <div class="now-playing-meta">
                     <div class="now-playing-artist" id="streamStatusText">Radio Sound TM</div>
-                    <div class="now-playing-title" id="nowPlayingTitle">Live 24/7</div>
+                    <div class="now-playing-title" id="nowPlayingTitle">Analog Electronic Music</div>
                     <div class="now-playing-sub" id="nowPlayingSub">Analog Electronic Music · Timișoara</div>
                   </div>
                 </div>
@@ -1454,7 +1509,7 @@
                 </p>
 
                 <div style="width: 100%; margin-top: 4px; display: flex; flex-direction: column; gap: 8px;">
-                  <div style="background: rgba(160, 166, 178, 0.05); border: 1px solid rgba(160, 166, 178, 0.15); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <div style="background: rgba(160, 166, 178, 0.05); border: 1px solid rgba(160, 166, 178, 0.15); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
                       <a href="https://onlineradiobox.com/ro/magic/" title="Radio online România" target="_blank" rel="noopener noreferrer" style="display: block; flex-shrink: 0;">
                         <img src="https://cdn.onlineradiobox.com/img/b/88x31.png" alt="Radio online România" style="width: 88px; height: 31px; display: block;" />
@@ -1479,7 +1534,7 @@
                     </div>
                   </div>
 
-                  <div style="background: rgba(160, 166, 178, 0.05); border: 1px solid rgba(160, 166, 178, 0.15); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                  <div style="background: rgba(160, 166, 178, 0.05); border: 1px solid rgba(160, 166, 178, 0.15); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;">
                       <a
                         class="mytuner-widget"
@@ -1629,7 +1684,7 @@
           <span class="sticky-live-pill" id="stickyLivePill">OFF</span>
           <span class="sticky-artist" id="stickyArtist">Radio Sound TM</span>
         </div>
-        <div class="sticky-title" id="stickyTitle">Live 24/7</div>
+        <div class="sticky-title" id="stickyTitle">Analog Electronic Music</div>
       </div>
       <div class="sticky-timer" id="stickyTimer">00:00</div>
       <button class="sticky-play-btn" id="stickyPlayBtn" type="button" aria-label="Play/Pause">
@@ -2092,16 +2147,19 @@
             trackStartTime = Date.now();
             const cleanTitle = rawTitle.replace(/\.(mp3|wav|flac|m4a|aac|ogg)$/i, "").trim() || "Analog Electronic Music";
             let artist = rawArtist || "Radio Sound TM";
-            if (artist.toLowerCase() === "underground station") {
+            if (/underground station/i.test(artist)) {
               artist = "Analog Electronic Music";
             }
-            if (titleEl) titleEl.textContent = cleanTitle;
+            const finalTitle = /underground station/i.test(cleanTitle)
+              ? cleanTitle.replace(/underground station/gi, "Analog Electronic Music")
+              : cleanTitle;
+            if (titleEl) titleEl.textContent = finalTitle;
             if (streamStatusText) streamStatusText.textContent = artist;
             const art = serverArt || "logo.png";
             if (trackArt) trackArt.src = art;
             if (widgetCoverImg) widgetCoverImg.src = art;
-            syncStickyPlayerUI(artist, cleanTitle, art);
-            updateMediaSession(artist, cleanTitle, art);
+            syncStickyPlayerUI(artist, finalTitle, art);
+            updateMediaSession(artist, finalTitle, art);
           }
         } catch (_) {}
       }
